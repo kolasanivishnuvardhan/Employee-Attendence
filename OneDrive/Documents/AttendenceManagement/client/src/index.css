@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+@layer base {
+  body {
+    @apply m-0 min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 text-slate-900 transition-colors duration-300 ease-out antialiased selection:bg-brand/20 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-slate-100;
+  }
+
+  ::selection {
+    @apply bg-brand/30 text-white;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-3xl border border-white/50 bg-white/70 p-6 shadow-card backdrop-blur-lg dark:border-slate-800/80 dark:bg-slate-900/60;
+  }
+
+  .glass-muted {
+    @apply rounded-2xl border border-white/40 bg-white/60 p-4 shadow-lg backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/40;
+  }
+
+  .pill-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200;
+  }
+}
